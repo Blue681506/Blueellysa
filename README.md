@@ -1,58 +1,154 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏨 Bluellysia Luxury Hotel - Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Bluellysia Luxury Hotel Management System adalah aplikasi berbasis web yang dirancang khusus untuk mempermudah pengelolaan operasional hotel. Dibangun menggunakan framework **Laravel**, styling modern dengan **TailwindCSS**, dan database **SQLite**, sistem ini menyediakan solusi lengkap dari landing page premium hingga pengelolaan kamar, data tamu, reservasi, dan pembayaran secara terintegrasi.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Sistem ini memiliki modul-modul utama sebagai berikut:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. 🌐 Elegant Landing Page
+*   Tampilan depan hotel yang premium dan responsif dengan nuansa warna emas (*gold*) dan gelap (*dark mode*) yang mewah.
+*   Tombol navigasi langsung ke halaman Dashboard dan Daftar Kamar.
 
-## Learning Laravel
+### 2. 🔑 Autentikasi Pengguna & Profil (Laravel Breeze)
+*   Sistem registrasi, login, dan logout yang aman untuk Admin/Staff hotel.
+*   Halaman manajemen profil untuk memperbarui data diri staff dan mengubah kata sandi.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. 📊 Dashboard Utama
+*   Halaman ringkasan statistik operasional hotel (jumlah kamar, tamu aktif, reservasi, pembayaran, dll.).
+*   Visualisasi yang memudahkan staff memantau status operasional secara *real-time*.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 4. 🛏️ Manajemen Kamar (Rooms Management)
+*   Menambahkan, mengedit, melihat detail, dan menghapus data kamar (CRUD).
+*   Menyimpan data **Nomor Kamar**, **Tipe Kamar**, **Harga per Malam**, **Status Kamar** (*Available*, *Booked*, *Maintenance*).
+*   Fitur unggah/upload foto kamar untuk mempermudah visualisasi.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 5. 👥 Manajemen Tamu (Guests Management)
+*   Pengelolaan data pelanggan/tamu yang menginap (CRUD).
+*   Menyimpan data **Nama Lengkap**, **Nomor Telepon**, **Email**, **Alamat**, dan **Nomor Identitas (KTP/Passport)**.
 
-## Agentic Development
+### 6. 📅 Manajemen Reservasi (Reservations Management)
+*   Pencatatan booking kamar oleh tamu (CRUD).
+*   Menghubungkan data **Staff (User)**, **Kamar (Room)**, dan **Tamu (Guest)**.
+*   Menyimpan **Tanggal Check-in**, **Tanggal Check-out**, **Total Harga** (otomatis dihitung berdasarkan lama menginap dan harga kamar), serta **Status Reservasi** (*Pending*, *Confirmed*, *Completed*, *Cancelled*).
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 7. 💳 Manajemen Pembayaran (Payments Management)
+*   Pencatatan transaksi pembayaran untuk setiap reservasi (CRUD).
+*   Menyimpan data **Jumlah Bayar (Amount)**, **Metode Pembayaran** (*Cash*, *Transfer*, *QRIS*), **Status Pembayaran** (*Paid*, *Unpaid*), dan **Tanggal Pembayaran**.
 
+---
+
+## 🗄️ Struktur Database & Relasi
+
+Aplikasi ini menggunakan 5 tabel utama:
+
+1.  **`users`**: Menyimpan akun administrator/staff hotel untuk mengelola sistem.
+2.  **`rooms`**: Menyimpan detail kamar hotel termasuk nomor, tipe, harga per malam, status, dan foto kamar.
+3.  **`guests`**: Menyimpan data identitas tamu yang melakukan pemesanan.
+4.  **`reservations`**: Menyimpan transaksi pemesanan kamar. Berelasi dengan tabel `users` (sebagai staff pemroses), `rooms` (kamar yang dipesan), dan `guests` (tamu yang memesan).
+5.  **`payments`**: Menyimpan detail pembayaran dari reservasi terkait. Berelasi langsung dengan tabel `reservations`.
+
+---
+
+## 🛠️ Teknologi yang Digunakan
+
+*   **Backend Framework:** Laravel 11 (PHP 8.2+)
+*   **Frontend Styling:** TailwindCSS & Blade Templating Engine
+*   **Database:** SQLite (Bisa dikonfigurasi ke MySQL/PostgreSQL di `.env`)
+*   **Asset Bundler:** Vite
+*   **Authentication:** Laravel Breeze
+
+---
+
+## 📋 Prasyarat (Prerequisites)
+
+Pastikan perangkat Anda telah terinstall perangkat lunak berikut:
+*   [PHP >= 8.2](https://www.php.net/) (Pastikan ekstensi pdo_sqlite aktif)
+*   [Composer](https://getcomposer.org/)
+*   [Node.js & NPM](https://nodejs.org/)
+*   [Git](https://git-scm.com/)
+
+---
+
+## 🚀 Panduan Instalasi Lokal
+
+Ikuti langkah-langkah di bawah ini untuk menjalankan project di komputer lokal Anda:
+
+### 1. Clone Repositori
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/Blue681506/Blueellysa.git
+cd bluellysia-hotel
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependensi PHP & Javascript
+```bash
+# Install PHP packages
+composer install
 
-## Contributing
+# Install Javascript packages
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Konfigurasi Environment File
+Salin file `.env.example` menjadi `.env`:
+*   Di **Windows (CMD/PowerShell)**:
+    ```powershell
+    copy .env.example .env
+    ```
+*   Di **Linux/macOS**:
+    ```bash
+    cp .env.example .env
+    ```
 
-## Code of Conduct
+### 4. Setup Database SQLite
+1.  Buat file database kosong bernama `bluellysia_hotel.sqlite` di dalam folder `database/`:
+    *   Di **Windows (PowerShell)**:
+        ```powershell
+        New-Item -Path .\database\bluellysia_hotel.sqlite -ItemType File
+        ```
+    *   Di **Linux/macOS**:
+        ```bash
+        touch database/bluellysia_hotel.sqlite
+        ```
+2.  Buka file `.env` baru Anda, dan pastikan konfigurasi databasenya mengarah ke file SQLite tersebut:
+    ```env
+    DB_CONNECTION=sqlite
+    DB_DATABASE=C:\Users\royyan\bluellysia-hotel\database\bluellysia_hotel.sqlite
+    ```
+    *(Sesuaikan path database dengan lokasi folder di komputer Anda).*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 5. Generate Application Key
+```bash
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+### 6. Jalankan Migrasi dan Seeder Database
+Jalankan perintah ini untuk membuat tabel-tabel di database beserta data uji bawaan (User default):
+```bash
+php artisan migrate --seed
+```
+*   **Default Login Staff/Admin:**
+    *   **Email:** `test@example.com`
+    *   **Password:** `password`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 7. Compile Assets (Frontend)
+Jalankan Vite dev server untuk mengcompile TailwindCSS dan JS:
+```bash
+npm run dev
+```
 
-## License
+### 8. Jalankan Server Lokal Laravel
+Di terminal terpisah, jalankan server PHP Laravel:
+```bash
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Aplikasi sekarang dapat diakses melalui browser di alamat: **`http://127.0.0.1:8000`**
+
+---
+
+## 📄 Lisensi
+
+Project ini dilisensikan di bawah [MIT license](https://opensource.org/licenses/MIT).
